@@ -55,6 +55,13 @@
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Prevent Dark Mode Flash Before Paint -->
+  <script>
+    if (localStorage.getItem('portfolio_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
 </head>
 <body class="antialiased font-sans bg-[#efe6d6] text-[#2a1215]">
 
@@ -95,6 +102,13 @@
 
       <!-- Right Action & Social Icons -->
       <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Dark / Light Mode Toggle -->
+        <button id="themeToggleBtn" type="button"
+                class="p-2 rounded-lg border border-[#6b1d2a]/20 bg-[#fcf8f1] text-[#2a1215] hover:text-[#6b1d2a] hover:border-[#6b1d2a] hover:bg-[#efe6d6] transition-all flex items-center justify-center shadow-sm"
+                title="Toggle Dark / Light Theme" aria-label="Toggle Dark Mode">
+          <span id="themeToggleIcon" class="text-sm leading-none">🌙</span>
+        </button>
+
         <!-- Quick Scan Trigger in Navbar -->
         <button id="quickScanTriggerBtn" 
                 class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#6b1d2a]/10 hover:bg-[#6b1d2a] text-[#6b1d2a] hover:text-[#efe6d6] border border-[#6b1d2a]/25 text-xs font-mono font-semibold transition-all group shadow-sm" 

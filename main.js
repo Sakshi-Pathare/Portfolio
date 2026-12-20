@@ -1325,9 +1325,36 @@
   }
 
   // ==========================================
-  // 12. INITIALIZATION
+  // 12. DARK / LIGHT THEME TOGGLE
+  // ==========================================
+  function initThemeToggle() {
+    const btn = document.getElementById('themeToggleBtn');
+    const icon = document.getElementById('themeToggleIcon');
+    if (!btn) return;
+
+    function syncIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+      btn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+    }
+
+    syncIcon();
+
+    btn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('portfolio_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      syncIcon();
+      showToast(isDark ? 'Dark Mode enabled' : 'Light Mode enabled', isDark ? '🌙' : '☀️');
+    });
+  }
+
+  // ==========================================
+  // 13. INITIALIZATION
   // ==========================================
   document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
     initLiveClock();
     setupClipboardButtons();
     initMagazineFlipBook();

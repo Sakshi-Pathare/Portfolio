@@ -1273,6 +1273,31 @@
     const titleEl = document.getElementById('resultModalTitle');
     const bodyEl = document.getElementById('resultModalBody');
 
+    document.querySelectorAll('[data-local-cert]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const path = btn.getAttribute('data-local-cert');
+        const title = btn.getAttribute('data-cert-title') || 'Certificate';
+        const cat = btn.getAttribute('data-cert-cat') || 'CERTIFICATE';
+        if (!modal || !bodyEl) return;
+
+        if (tagEl) tagEl.textContent = cat.toUpperCase();
+        if (titleEl) titleEl.textContent = title;
+        bodyEl.innerHTML = `
+          <div class="w-full space-y-3">
+            <iframe src="${path}" title="${title}" class="w-full h-[58vh] rounded-lg border border-[#6b1d2a]/20 bg-white"></iframe>
+            <div class="flex items-center justify-end">
+              <a href="${path}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-bold text-[#6b1d2a] hover:underline">
+                Open PDF in New Tab ↗
+              </a>
+            </div>
+          </div>
+        `;
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
     document.querySelectorAll('[data-cert-id]').forEach(chip => {
       chip.addEventListener('click', () => {
         const id = chip.getAttribute('data-cert-id');

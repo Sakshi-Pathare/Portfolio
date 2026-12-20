@@ -1874,16 +1874,52 @@ html.dark .bg-\[\#f6e9d5\]\/40 {
   background-color: rgba(10, 15, 38, 0.9) !important;
 }
 
-html.dark .text-\[\#2a1215\] {
-  color: #eef2ff !important;
+html.dark .text-\[\#2a1215\],
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark strong {
+  color: #f4f6ff !important;
+}
+
+html.dark .text-ink-muted {
+  color: #cbd5f5 !important;
+}
+
+html.dark .text-ink-subtle {
+  color: #98a6d4 !important;
 }
 
 html.dark .text-\[\#6b1d2a\] {
-  color: #a78bfa !important;
+  color: #a996ff !important;
 }
 
 html.dark .text-\[\#efe6d6\] {
-  color: #eef2ff !important;
+  color: #f4f6ff !important;
+}
+
+html.dark .magazine-issue-tag,
+html.dark .accession-tag,
+html.dark .roadmap-score-pill,
+html.dark .badge-blush {
+  background-color: rgba(124, 92, 255, 0.18) !important;
+  color: #d8ccff !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
+}
+
+html.dark .magazine-folio-top,
+html.dark .magazine-folio-bottom {
+  color: #98a6d4 !important;
+  border-color: rgba(124, 92, 255, 0.22) !important;
+}
+
+html.dark .exp-tab-btn {
+  color: #cbd5f5;
+}
+
+html.dark .exp-tab-btn:hover {
+  color: #ffffff;
 }
 
 /* Primary Buttons: Persian Blue -> Royal Purple Gradient */

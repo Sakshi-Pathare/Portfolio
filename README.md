@@ -25,7 +25,8 @@ A modern, editorial personal portfolio and 3D interactive project magazine showc
 | **Parikshit** | Team Vishwam | [parikshit-six.vercel.app](https://parikshit-six.vercel.app/) | [me13krishna/Parikshit](https://github.com/me13krishna/Parikshit) |
 | **PrithviNet** | Solo Build | [prithvinet-three.vercel.app](https://prithvinet-three.vercel.app/) | [Sakshi-Pathare/PrithviNet](https://github.com/Sakshi-Pathare/PrithviNet) |
 | **CrewForge AI** | Team TwinTech | [crewforge-ai.vercel.app](https://crewforge-ai.vercel.app/) | [Sakshi-Pathare/CrewforgeAI](https://github.com/Sakshi-Pathare/CrewforgeAI) |
-| **NETRA-X & NETRA-VOTE** | SIH '26 (Team of 6) | [onnetra.in](https://onnetra.in/) | [NETRA-X](https://github.com/me13krishna/NETRA-X) • [Vote](https://github.com/me13krishna/NETRA-X-Vote) |
+| **NETRA-X** | Team NETRA-X (SIH '26) | [onnetra.in](https://onnetra.in/) | [me13krishna/NETRA-X](https://github.com/me13krishna/NETRA-X) |
+| **NETRA-VOTE** | Team NETRA-X (SIH '26) | [netra-vote.onrender.com](https://netra-vote.onrender.com/) | [me13krishna/NETRA-X-Vote](https://github.com/me13krishna/NETRA-X-Vote) |
 | **Indradhanu-PRAKRUshTI** | Team Vishwam | [prakrushti.vercel.app](https://prakrushti.vercel.app/) | [me13krishna/Indradhanu-PRAKRUshTI](https://github.com/me13krishna/Indradhanu-PRAKRUshTI) |
 | **Vasundhara AI** | Civic Eco-GIS | [vasundhara-ai.vercel.app](https://vasundhara-ai.vercel.app/) | [Sakshi-Pathare/VasundharaAI](https://github.com/Sakshi-Pathare/VasundharaAI) |
 | **Clash of Bytes** | 2D Arcade Engine | [clash-of-bytes-game-frontend.vercel.app](https://clash-of-bytes-game-frontend.vercel.app/) | [Sakshi-Pathare/ClashOfBytesGame](https://github.com/Sakshi-Pathare/ClashOfBytesGame) |

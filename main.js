@@ -252,7 +252,7 @@
 
       // Update Indicator Text
       if (indicatorBadge) {
-        indicatorBadge.textContent = `PROJECT 0${index + 1} OF 0${totalPages}`;
+        indicatorBadge.textContent = `SPREAD 0${index + 1} OF 0${totalPages}`;
       }
 
       // Update Prev / Next Buttons State
@@ -296,11 +296,11 @@
         setTimeout(() => {
           spreads[targetIndex].classList.remove(animClass);
           isFlipping = false;
-        }, 760);
+        }, 680);
         return;
       }
 
-      // --- DESKTOP 3D DUAL-PAGE SPREAD FLIP OVER SPINE ---
+      // --- DESKTOP 3D DUAL-PAGE SPREAD FLIP OVER SPIRAL SPINE ---
       const stage = document.createElement('div');
       stage.className = 'magazine-flip-stage';
 
@@ -332,8 +332,8 @@
       // Front Face
       const faceFront = document.createElement('div');
       faceFront.className = 'leaf-face leaf-front';
-      const frontContentSource = isForward 
-        ? getRightPanel(spreads[fromIndex]) 
+      const frontContentSource = isForward
+        ? getRightPanel(spreads[fromIndex])
         : getLeftPanel(spreads[fromIndex]);
       if (frontContentSource) faceFront.appendChild(frontContentSource.cloneNode(true));
 
@@ -345,8 +345,8 @@
       // Back Face
       const faceBack = document.createElement('div');
       faceBack.className = 'leaf-face leaf-back';
-      const backContentSource = isForward 
-        ? getLeftPanel(spreads[targetIndex]) 
+      const backContentSource = isForward
+        ? getLeftPanel(spreads[targetIndex])
         : getRightPanel(spreads[targetIndex]);
       if (backContentSource) faceBack.appendChild(backContentSource.cloneNode(true));
 
@@ -687,7 +687,620 @@
   }
 
   // ==========================================
-  // 7. INITIALIZATION
+  // 7. TOOLKIT STAGGERED SCROLL ANIMATIONS
+  // ==========================================
+  function initToolkitAnimations() {
+    const items = document.querySelectorAll('.toolkit-reveal');
+    if (!items.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('in-view'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const siblings = Array.from(entry.target.parentElement ? entry.target.parentElement.children : []);
+        const idx = Math.max(0, siblings.indexOf(entry.target));
+        entry.target.style.transitionDelay = `${Math.min(idx * 55, 385)}ms`;
+        entry.target.classList.add('in-view');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.04 });
+
+    items.forEach(el => observer.observe(el));
+  }
+
+  // ==========================================
+  // 8. PROJECT DETAILS POP-UP MODAL
+  // ==========================================
+  const PROJECT_DETAILS = {
+    parikshit: {
+      tag: 'PROJECT 01 // TEAM VISHWAM',
+      title: 'Parikshit (परीक्षित)',
+      subtitle: 'AI Codebase Mentor & Safe Code Editor',
+      whatItDoes: 'Built with Team Vishwam, Parikshit helps programmers understand big or unfamiliar codebases quickly. Instead of guessing changes, it checks how files connect, suggests safe edits, and runs tests automatically so nothing breaks.',
+      features: [
+        'Reads full code folders and maps how functions connect.',
+        'Writes edge-case tests to catch hidden bugs early.',
+        'Shows clear pass/fail proof before applying any code change.'
+      ],
+      howItWorks: [
+        '1. Scans the project structure using Tree-Sitter and ChromaDB.',
+        '2. Gemini AI proposes clean, focused code fixes.',
+        '3. Runs automated tests to verify the fix is safe.'
+      ],
+      tech: ['Next.js 15', 'TypeScript', 'Python FastAPI', 'Gemini 2.0', 'Tree-Sitter', 'ChromaDB'],
+      liveUrl: 'https://parikshit-six.vercel.app/',
+      liveLabel: 'Launch Live App',
+      repos: [{ url: 'https://github.com/me13krishna/Parikshit', label: 'GitHub Repository' }]
+    },
+    prithvinet: {
+      tag: 'PROJECT 02 // SOLO PROJECT',
+      title: 'PrithviNet',
+      subtitle: 'Green Social Network with Real Photo Proof',
+      whatItDoes: 'Created as a solo project, PrithviNet is an environmental community platform where students and local groups log real green activities—such as planting trees and campus cleanups—backed by live GPS photo proof.',
+      features: [
+        'Photo uploads with live GPS location and timestamp.',
+        'Community peer review to keep all green posts genuine.',
+        'Interactive map showing local cleanups and planted trees.'
+      ],
+      howItWorks: [
+        '1. User takes a geotagged photo of a green action.',
+        '2. Community members review and verify the post.',
+        '3. Verified actions update the map and earn Green Karma points.'
+      ],
+      tech: ['Next.js', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Leaflet Maps'],
+      liveUrl: 'https://prithvinet-three.vercel.app/',
+      liveLabel: 'Launch Live App',
+      repos: [{ url: 'https://github.com/Sakshi-Pathare/PrithviNet', label: 'GitHub Repository' }]
+    },
+    crewforge: {
+      tag: 'PROJECT 03 // TEAM TWINTECH • MIT INDIA HACKATHON',
+      title: 'CrewForge AI',
+      subtitle: 'AI Team Matching & Event Staffing Hub',
+      whatItDoes: 'Built in a two-person duo with Team TwinTech for the MIT India National Hackathon. CrewForge AI helps organizers match people to the right team roles, build balanced squads, and track project tasks on simple Kanban boards.',
+      features: [
+        'Smart AI matching between applicant skills and open roles.',
+        'Drag-and-drop Kanban boards for tracking team milestones.',
+        'Built-in scheduling and team balance overview.'
+      ],
+      howItWorks: [
+        '1. Organizers list event roles and required skills.',
+        '2. AI scores applicants and suggests the best-fit crew.',
+        '3. Teams collaborate on live task boards until launch.'
+      ],
+      tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
+      liveUrl: 'https://crewforge-ai.vercel.app/',
+      liveLabel: 'Launch Live App',
+      repos: [{ url: 'https://github.com/Sakshi-Pathare/CrewforgeAI', label: 'GitHub Repository' }]
+    },
+    netrax: {
+      tag: 'PROJECT 04 // TEAM NETRA-X • SIH 2026',
+      title: 'NETRA-X',
+      subtitle: 'Dark-Web Threat Tracking & Clue Linking',
+      whatItDoes: 'Built with Team NETRA-X for Smart India Hackathon (SIH 2026). NETRA-X monitors dark-web activity and connects small digital clues into clear visual graphs so investigators can track threats.',
+      features: [
+        'Tracks dark-web activity and links hidden clues visually.',
+        'Maps connected entities and wallet trails into clear graphs.',
+        'Live command console for fast security monitoring.'
+      ],
+      howItWorks: [
+        '1. Collects threat signals across dark-web sources.',
+        '2. Links related entities into an interactive threat graph.',
+        '3. Lets investigators inspect evidence in a clean dashboard.'
+      ],
+      tech: ['Next.js', 'Python', 'Tor Network', 'Graph Analytics', 'Tailwind CSS'],
+      liveUrl: 'https://onnetra.in/',
+      liveLabel: 'Launch Live Portal',
+      repos: [{ url: 'https://github.com/me13krishna/NETRA-X', label: 'NETRA-X Repo' }]
+    },
+    netravote: {
+      tag: 'PROJECT 05 // TEAM NETRA-X • SIH 2026',
+      title: 'NETRA-VOTE',
+      subtitle: 'Tamper-Proof & Verifiable Online Voting',
+      whatItDoes: 'Built with Team NETRA-X for Smart India Hackathon (SIH 2026). NETRA-VOTE provides secure digital voting where every ballot is protected from tampering and voters receive verifiable receipts.',
+      features: [
+        'Gives voters cryptographic SHA-256 verification receipts.',
+        'Protects ballot integrity against unauthorized changes.',
+        'Simple, accessible voting interface for quick verification.'
+      ],
+      howItWorks: [
+        '1. Voter casts their ballot through a secure digital session.',
+        '2. System generates a verifiable cryptographic receipt.',
+        '3. Audit checks confirm votes without exposing voter identity.'
+      ],
+      tech: ['Next.js', 'Python', 'SHA-256 Cryptography', 'Audit Receipts', 'Tailwind CSS'],
+      liveUrl: 'https://netra-vote.onrender.com/',
+      liveLabel: 'Launch Live Portal',
+      repos: [{ url: 'https://github.com/me13krishna/NETRA-X-Vote', label: 'NETRA-Vote Repo' }]
+    },
+    prakrushti: {
+      tag: 'PROJECT 05 // TEAM VISHWAM • INDRADHANU 2026',
+      title: 'PRAKRUshTI (प्रकृति)',
+      subtitle: 'AI Climate Health Platform (5 Elements)',
+      whatItDoes: 'Built with Team Vishwam for the Indradhanu 2026 Climate Challenge. PRAKRUshTI uses AI to track environmental health across five natural elements—Earth (Soil), Water, Fire (Heat), Air, and Sky—and turns climate data into simple local action steps.',
+      features: [
+        'Five clear health views: Soil, Water, Heat, Air, and Atmosphere.',
+        'Live Air Quality (AQI), water level, and heat tracking.',
+        'Early climate alerts with practical community action plans.'
+      ],
+      howItWorks: [
+        '1. Pulls climate and satellite signals for each of the 5 elements.',
+        '2. Gemini AI scores environmental health and spots risks.',
+        '3. Suggests clear local steps for restoration and safety.'
+      ],
+      tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Satellite Data', 'Gemini AI', 'Vercel'],
+      liveUrl: 'https://prakrushti.vercel.app/',
+      liveLabel: 'Launch Live App',
+      repos: [{ url: 'https://github.com/me13krishna/Indradhanu-PRAKRUshTI', label: 'GitHub Repository' }]
+    },
+    vasundhara: {
+      tag: 'PROJECT 06 // CIVIC ECO-GIS',
+      title: 'Vasundhara AI',
+      subtitle: 'Smart Litter Reporting, Hotspot Maps & Cleanups',
+      whatItDoes: 'Vasundhara AI helps citizens and city teams report public litter using GPS photos, group repeat waste hotspots on an interactive map, and verify completed cleanups with before-and-after photo proof.',
+      features: [
+        'YOLOv8 AI detects and scores litter from uploaded photos.',
+        'Interactive Leaflet map highlights repeat city waste hotspots.',
+        'Dispatches cleanup tasks and checks before/after proof.'
+      ],
+      howItWorks: [
+        '1. Citizen snaps a photo of litter with exact GPS coordinates.',
+        '2. AI scores severity and maps it to the right city ward.',
+        '3. Cleanup crew clears the spot and uploads verified proof.'
+      ],
+      tech: ['FastAPI', 'React 18', 'Leaflet GIS', 'YOLOv8', 'PostgreSQL', 'Docker'],
+      liveUrl: 'https://vasundhara-ai.vercel.app/',
+      liveLabel: 'Launch Live App',
+      repos: [{ url: 'https://github.com/Sakshi-Pathare/VasundharaAI', label: 'GitHub Repository' }]
+    },
+    clashofbytes: {
+      tag: 'PROJECT 07 // CG • DSA • JAVA OOP',
+      title: 'Clash of Bytes',
+      subtitle: '2D Retro Fighting Game & Player Portal',
+      whatItDoes: 'A 2D retro arcade fighting game and two-player login portal that brings together four core Computer Science subjects: Computer Graphics (C++ OpenGL), Data Structures & Algorithms (DSA), Computer Architecture (COA), and Java OOP.',
+      features: [
+        'Two-player Supabase login portal and character lobby.',
+        'C++ OpenGL 2D fighting arena + Java Swing desktop launcher.',
+        'Built-in DSA speed benchmarks and Java OOP test suite (13/13).'
+      ],
+      howItWorks: [
+        '1. Players sign in through the web portal or Java Swing launcher.',
+        '2. C++ OpenGL runs smooth 2D combat and sprite collision.',
+        '3. Match history, standings, and DSA benchmarks stay synced.'
+      ],
+      tech: ['Java 21 & Swing', 'C++ OpenGL', 'Supabase', 'DSA', 'Vercel'],
+      liveUrl: 'https://clash-of-bytes-game-frontend.vercel.app/',
+      liveLabel: 'Launch Live Portal',
+      repos: [{ url: 'https://github.com/Sakshi-Pathare/ClashOfBytesGame', label: 'GitHub Repository' }]
+    }
+  };
+
+  function initProjectDetailsModal() {
+    const modal = document.getElementById('projectDetailsModal');
+    const backdrop = document.getElementById('projectModalBackdrop');
+    const closeBtn = document.getElementById('projectModalCloseBtn');
+    const tagEl = document.getElementById('modalProjectTag');
+    const titleEl = document.getElementById('modalProjectTitle');
+    const subtitleEl = document.getElementById('modalProjectSubtitle');
+    const whatEl = document.getElementById('modalWhatItDoes');
+    const featuresEl = document.getElementById('modalFeaturesList');
+    const howEl = document.getElementById('modalHowItWorksList');
+    const techEl = document.getElementById('modalTechList');
+    const actionsEl = document.getElementById('modalActionsRow');
+
+    if (!modal) return;
+
+    function openModal(id) {
+      const data = PROJECT_DETAILS[id];
+      if (!data) return;
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (subtitleEl) subtitleEl.textContent = data.subtitle;
+      if (whatEl) whatEl.textContent = data.whatItDoes;
+
+      if (featuresEl) {
+        featuresEl.innerHTML = data.features
+          .map(f => `<li class="flex items-start gap-2"><span class="text-[#6b1d2a] font-bold">•</span><span>${f}</span></li>`)
+          .join('');
+      }
+      if (howEl) {
+        howEl.innerHTML = data.howItWorks
+          .map(h => `<li>${h}</li>`)
+          .join('');
+      }
+      if (techEl) {
+        techEl.innerHTML = data.tech
+          .map(t => `<span class="px-2.5 py-1 rounded-md bg-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-medium text-[#2a1215]">${t}</span>`)
+          .join('');
+      }
+      if (actionsEl) {
+        const repoLinks = data.repos
+          .map(r => `<a href="${r.url}" target="_blank" rel="noopener noreferrer" class="btn-code-source">${r.label} ↗</a>`)
+          .join('');
+        actionsEl.innerHTML = `
+          <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn-live-launch">
+            <span>🚀 ${data.liveLabel}</span>
+          </a>
+          ${repoLinks}
+          <button type="button" id="modalFooterCloseBtn" class="ml-auto px-4 py-2 rounded-lg bg-[#efe6d6] hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] text-xs font-mono font-bold transition-all">
+            Close
+          </button>
+        `;
+        const footerClose = document.getElementById('modalFooterCloseBtn');
+        if (footerClose) footerClose.addEventListener('click', closeModal);
+      }
+
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-project-detail]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-project-detail');
+        openModal(id);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  }
+
+  // ==========================================
+  // 9. EDUCATION ROADMAP PATH & RESULT UPLOADER
+  // ==========================================
+  function initEducationRoadmap() {
+    const container = document.getElementById('educationRoadmap');
+    const svg = document.getElementById('roadmapSvg');
+    const glowPath = document.getElementById('roadmapGlowPath');
+    const dashPath = document.getElementById('roadmapDashPath');
+    const nodes = document.querySelectorAll('[data-roadmap-node]');
+    const steps = document.querySelectorAll('.roadmap-step');
+
+    // Align S-curve SVG path directly through the 3 node centers
+    function alignPath() {
+      if (!container || !svg || !glowPath || !dashPath || nodes.length < 3) return;
+      if (window.innerWidth < 768) return;
+
+      const cRect = container.getBoundingClientRect();
+      if (cRect.width === 0 || cRect.height === 0) return;
+
+      svg.setAttribute('viewBox', `0 0 ${cRect.width} ${cRect.height}`);
+
+      const pts = Array.from(nodes).map(node => {
+        const r = node.getBoundingClientRect();
+        return {
+          x: r.left - cRect.left + r.width / 2,
+          y: r.top - cRect.top + r.height / 2
+        };
+      });
+
+      const swing = Math.min(180, cRect.width * 0.18);
+      const p0 = pts[0];
+      const p1 = pts[1];
+      const p2 = pts[2];
+
+      const d = `M ${p0.x} ${p0.y} ` +
+        `C ${p0.x + swing} ${p0.y + (p1.y - p0.y) * 0.32}, ${p1.x + swing} ${p1.y - (p1.y - p0.y) * 0.32}, ${p1.x} ${p1.y} ` +
+        `C ${p1.x - swing} ${p1.y + (p2.y - p1.y) * 0.32}, ${p2.x - swing} ${p2.y - (p2.y - p1.y) * 0.32}, ${p2.x} ${p2.y}`;
+
+      glowPath.setAttribute('d', d);
+      dashPath.setAttribute('d', d);
+    }
+
+    alignPath();
+    window.addEventListener('resize', alignPath);
+    window.addEventListener('load', alignPath);
+    setTimeout(alignPath, 300);
+
+    // Scroll-triggered reveal for roadmap steps
+    if (steps.length) {
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry, i) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.remove('roadmap-hidden');
+            entry.target.classList.add('roadmap-visible');
+            setTimeout(alignPath, 150);
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.04 });
+        steps.forEach(s => obs.observe(s));
+      } else {
+        steps.forEach(s => {
+          s.classList.remove('roadmap-hidden');
+          s.classList.add('roadmap-visible');
+        });
+      }
+    }
+
+    // Result Upload & Viewer Modal Logic
+    const RESULT_META = {
+      ssc: { tag: 'SSC • 10TH GRADE', title: 'SSMEMS, Pune — 91.0% Result' },
+      hsc: { tag: 'HSC SCIENCE • 12TH GRADE', title: "St. Mira's College for Girls — 88.5% Result" },
+      btech: { tag: 'B.TECH CSE • MIT AOE', title: 'MIT Academy of Engineering — 9.14 CGPA Result' }
+    };
+
+    const modal = document.getElementById('resultViewerModal');
+    const backdrop = document.getElementById('resultModalBackdrop');
+    const closeBtn = document.getElementById('resultModalCloseBtn');
+    const footerClose = document.getElementById('resultModalFooterClose');
+    const tagEl = document.getElementById('resultModalTag');
+    const titleEl = document.getElementById('resultModalTitle');
+    const bodyEl = document.getElementById('resultModalBody');
+    const modalFileInput = document.getElementById('resultModalFileInput');
+    let activeKey = null;
+
+    function renderResultBody(key) {
+      if (!bodyEl) return;
+      const saved = localStorage.getItem(`edu_result_${key}`);
+      if (!saved) {
+        bodyEl.innerHTML = `
+          <div class="py-8 px-4 space-y-2">
+            <div class="text-3xl">📄</div>
+            <p class="font-display font-bold text-base text-[#2a1215]">Result Preview Unavailable</p>
+            <p class="text-xs text-ink-muted max-w-xs mx-auto">
+              Result file is not available in this browser session yet.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const { name, type, dataUrl } = JSON.parse(saved);
+        if (type && type.startsWith('image/')) {
+          bodyEl.innerHTML = `
+            <div class="w-full space-y-2">
+              <img src="${dataUrl}" alt="${name}" class="max-h-[55vh] mx-auto rounded-lg shadow-md object-contain">
+              <p class="text-[11px] font-mono text-ink-subtle">${name}</p>
+            </div>
+          `;
+        } else {
+          bodyEl.innerHTML = `
+            <div class="w-full space-y-2">
+              <iframe src="${dataUrl}" title="${name}" class="w-full h-[55vh] rounded-lg border border-[#6b1d2a]/20 bg-white"></iframe>
+              <p class="text-[11px] font-mono text-ink-subtle">${name}</p>
+            </div>
+          `;
+        }
+      } catch (err) {
+        bodyEl.innerHTML = `<p class="text-xs text-ink-muted">Unable to preview file. Please upload again.</p>`;
+      }
+    }
+
+    function openResultModal(key) {
+      if (!modal) return;
+      activeKey = key;
+      const meta = RESULT_META[key] || { tag: 'ACADEMIC RESULT', title: 'Result Preview' };
+      if (tagEl) tagEl.textContent = meta.tag;
+      if (titleEl) titleEl.textContent = meta.title;
+      renderResultBody(key);
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeResultModal() {
+      if (!modal) return;
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function handleFileUpload(key, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          localStorage.setItem(`edu_result_${key}`, JSON.stringify({
+            name: file.name,
+            type: file.type,
+            dataUrl: e.target.result
+          }));
+          showToast(`Uploaded result for ${key.toUpperCase()}!`, '📄');
+          openResultModal(key);
+        } catch (err) {
+          showToast('File is too large for browser storage. Try a smaller image or PDF.', '⚠️');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.querySelectorAll('[data-view-result]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openResultModal(btn.getAttribute('data-view-result'));
+      });
+    });
+
+    document.querySelectorAll('[data-upload-result]').forEach(input => {
+      input.addEventListener('change', (e) => {
+        const key = input.getAttribute('data-upload-result');
+        const file = e.target.files && e.target.files[0];
+        if (file) handleFileUpload(key, file);
+        input.value = '';
+      });
+    });
+
+    if (modalFileInput) {
+      modalFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file && activeKey) handleFileUpload(activeKey, file);
+        modalFileInput.value = '';
+      });
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeResultModal);
+    if (footerClose) footerClose.addEventListener('click', closeResultModal);
+    if (backdrop) backdrop.addEventListener('click', closeResultModal);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+        closeResultModal();
+      }
+    });
+  }
+
+  // ==========================================
+  // 10. HERO SMOOTH TYPEWRITER ANIMATION
+  // ==========================================
+  function initHeroTypewriter() {
+    const target = document.getElementById('heroTypedTarget');
+    if (!target) return;
+
+    const lines = [
+      { text: 'Curious Learner.', className: '' },
+      { text: 'Hands-On Builder.', className: 'italic text-[#6b1d2a]' },
+      { text: 'Learning by Doing.', className: '' }
+    ];
+
+    // Clear static fallback and build 3 line spans + moving caret
+    target.innerHTML = '';
+    const caret = document.createElement('span');
+    caret.className = 'hero-caret';
+    caret.setAttribute('aria-hidden', 'true');
+
+    const lineEls = lines.map((line, idx) => {
+      const span = document.createElement('span');
+      if (line.className) span.className = line.className;
+      target.appendChild(span);
+      if (idx < lines.length - 1) {
+        target.appendChild(document.createElement('br'));
+      }
+      return span;
+    });
+
+    let lineIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    lineEls[0].after(caret);
+
+    function tick() {
+      const current = lines[lineIdx];
+      if (!current) return;
+
+      if (!isDeleting) {
+        if (charIdx < current.text.length) {
+          charIdx++;
+          lineEls[lineIdx].textContent = current.text.slice(0, charIdx);
+          lineEls[lineIdx].after(caret);
+          const jitter = 36 + Math.floor(Math.random() * 22);
+          setTimeout(tick, jitter);
+        } else if (lineIdx < lines.length - 1) {
+          lineIdx++;
+          charIdx = 0;
+          setTimeout(() => {
+            lineEls[lineIdx].after(caret);
+            tick();
+          }, 180);
+        } else {
+          // Finished all 3 lines: pause, then start erasing on loop
+          isDeleting = true;
+          setTimeout(tick, 2200);
+        }
+      } else {
+        if (charIdx > 0) {
+          charIdx--;
+          lineEls[lineIdx].textContent = current.text.slice(0, charIdx);
+          lineEls[lineIdx].after(caret);
+          setTimeout(tick, 18);
+        } else if (lineIdx > 0) {
+          lineIdx--;
+          charIdx = lines[lineIdx].text.length;
+          lineEls[lineIdx].after(caret);
+          setTimeout(tick, 40);
+        } else {
+          // Finished erasing all lines: pause briefly and re-type
+          isDeleting = false;
+          setTimeout(tick, 350);
+        }
+      }
+    }
+
+    setTimeout(tick, 220);
+  }
+
+  // ==========================================
+  // 11. EXPERIENCE & CERTIFICATES TABS
+  // ==========================================
+  function initExperienceTabs() {
+    const tabBtns = document.querySelectorAll('[data-exp-tab]');
+    const hackathonsPanel = document.getElementById('expTabHackathons');
+    const certificatesPanel = document.getElementById('expTabCertificates');
+    if (!tabBtns.length || !hackathonsPanel || !certificatesPanel) return;
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-exp-tab');
+
+        tabBtns.forEach(b => {
+          const isMatch = b === btn;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        if (target === 'hackathons') {
+          certificatesPanel.classList.add('hidden');
+          certificatesPanel.classList.remove('active-panel');
+          hackathonsPanel.classList.remove('hidden');
+          hackathonsPanel.classList.add('active-panel');
+        } else {
+          hackathonsPanel.classList.add('hidden');
+          hackathonsPanel.classList.remove('active-panel');
+          certificatesPanel.classList.remove('hidden');
+          certificatesPanel.classList.add('active-panel');
+        }
+      });
+    });
+
+    // Live Google Drive Certificate Preview via #resultViewerModal
+    const modal = document.getElementById('resultViewerModal');
+    const tagEl = document.getElementById('resultModalTag');
+    const titleEl = document.getElementById('resultModalTitle');
+    const bodyEl = document.getElementById('resultModalBody');
+
+    document.querySelectorAll('[data-cert-id]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const id = chip.getAttribute('data-cert-id');
+        const title = chip.getAttribute('data-cert-title') || 'Certificate';
+        const cat = chip.getAttribute('data-cert-cat') || 'CERTIFICATE';
+        if (!modal || !bodyEl) return;
+
+        if (tagEl) tagEl.textContent = cat.toUpperCase();
+        if (titleEl) titleEl.textContent = title;
+        bodyEl.innerHTML = `
+          <div class="w-full space-y-3">
+            <iframe src="https://drive.google.com/file/d/${id}/preview" title="${title}" class="w-full h-[58vh] rounded-lg border border-[#6b1d2a]/20 bg-white" allow="autoplay"></iframe>
+            <div class="flex items-center justify-end">
+              <a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-bold text-[#6b1d2a] hover:underline">
+                Open in Google Drive ↗
+              </a>
+            </div>
+          </div>
+        `;
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+  }
+
+  // ==========================================
+  // 12. INITIALIZATION
   // ==========================================
   document.addEventListener('DOMContentLoaded', () => {
     initLiveClock();
@@ -695,6 +1308,11 @@
     initMagazineFlipBook();
     setupContactForm();
     initQuickScanEngine();
+    initToolkitAnimations();
+    initProjectDetailsModal();
+    initEducationRoadmap();
+    initHeroTypewriter();
+    initExperienceTabs();
 
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();

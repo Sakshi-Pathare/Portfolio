@@ -149,7 +149,7 @@
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       
       <!-- Left Column: Intro & Headline -->
-      <div class="lg:col-span-7 flex flex-col gap-6">
+      <div class="lg:col-span-7 flex flex-col gap-8">
         
         <!-- Academic Excellence Badge -->
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full badge-blush text-xs font-mono font-semibold w-fit">
@@ -171,13 +171,8 @@
           </span>
         </h1>
 
-        <!-- Friendly Bio -->
-        <p class="hero-fade-up text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl font-normal">
-          Hi, I'm <strong class="text-[#2a1215] font-semibold">Sakshi Vasudev Pathare</strong>, a second-year Software Engineering student at MIT Academy of Engineering, Pune. I enjoy learning new technology, working with teams, and building useful software.
-        </p>
-
         <!-- CTAs -->
-        <div class="flex flex-wrap items-center gap-4 pt-2">
+        <div class="flex flex-wrap items-center gap-4 pt-4">
           <a href="#projects" class="btn-burgundy px-6 py-3.5 rounded-xl font-sans font-semibold text-sm inline-flex items-center gap-2">
             <span>View My Projects</span>
             <i data-lucide="book-open" class="w-4 h-4"></i>
@@ -189,7 +184,7 @@
         </div>
 
         <!-- Metric Highlights -->
-        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#6b1d2a]/15 mt-2">
+        <div class="grid grid-cols-3 gap-4 pt-8 border-t border-[#6b1d2a]/15 mt-4">
           <div>
             <div class="font-display font-bold text-2xl sm:text-3xl text-[#6b1d2a]">9.14</div>
             <div class="text-xs font-mono text-ink-subtle uppercase tracking-wider mt-0.5">B.Tech CGPA @ MIT AOE</div>
@@ -460,40 +455,27 @@
                     <span class="font-bold text-[#6b1d2a]">COVER</span>
                   </div>
 
-                  <div class="flex items-center gap-3 mb-4">
-                    <div class="w-11 h-11 rounded-xl bg-[#6b1d2a] text-[#efe6d6] flex items-center justify-center font-display font-bold text-base shadow-sm border border-[#cfa261]/50">
-                      SP
-                    </div>
-                    <div class="magazine-issue-tag">
-                      <span>8 FEATURED PROJECTS</span>
-                    </div>
-                  </div>
-
-                  <h3 class="font-display font-bold text-3xl sm:text-4xl text-[#2a1215] leading-tight mb-2">
+                  <h3 class="font-display font-bold text-3xl sm:text-4xl text-[#2a1215] leading-[1.15] mt-5 mb-7">
                     The Project Book of<br>
                     <span class="text-[#6b1d2a] italic">Sakshi Pathare</span>
                   </h3>
 
-                  <p class="text-xs sm:text-sm text-ink-muted leading-relaxed mb-3 max-w-md">
-                    A simple, clean guide to my solo builds, team projects, and national hackathon apps—from AI coding tools and cyber security to climate tech and 2D games.
-                  </p>
-
                   <!-- Editorial Left Cover Composition -->
-                  <div class="cover-editorial-body">
+                  <div class="cover-editorial-body space-y-6">
                     
                     <!-- A. Personal Developer Philosophy -->
-                    <div class="mb-3.5">
+                    <div class="pl-3.5 border-l-2 border-[#6b1d2a]/35">
                       <p class="font-display font-semibold text-base sm:text-lg text-[#6b1d2a] leading-snug">
                         “Curiosity starts it. Creativity builds it.”
                       </p>
-                      <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                        Every project is an opportunity to explore a new idea, solve a real problem and learn something beyond the classroom.
+                      <p class="text-xs text-ink-muted leading-relaxed mt-1.5">
+                        Every project is an opportunity to explore a new idea, solve a real problem, and learn beyond the classroom.
                       </p>
                     </div>
 
                     <!-- B. My Building Process -->
-                    <div class="mb-3.5">
-                      <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-subtle font-semibold block mb-2">
+                    <div>
+                      <span class="text-[10px] font-mono uppercase tracking-[0.18em] text-ink-subtle font-semibold block mb-2.5">
                         MY BUILDING PROCESS
                       </span>
                       <div class="cover-process-track">
@@ -517,7 +499,7 @@
                     </div>
 
                     <!-- C. Portfolio Statistics -->
-                    <div class="grid grid-cols-2 border-t border-b border-[#6b1d2a]/14 py-2">
+                    <div class="grid grid-cols-2 border-t border-b border-[#6b1d2a]/15 py-3.5">
                       <div class="pr-3 flex items-baseline gap-2.5">
                         <span class="font-display font-bold text-2xl text-[#2a1215] leading-none">08</span>
                         <span class="text-[9.5px] font-mono uppercase tracking-wider text-ink-subtle leading-tight">Featured<br>Projects</span>
@@ -528,24 +510,17 @@
                       </div>
                     </div>
 
-                    <!-- D. Closing Signature -->
-                    <div class="flex items-center justify-between pt-2">
-                      <span class="text-[9.5px] font-mono uppercase tracking-[0.15em] text-ink-subtle">
-                        SOFTWARE • CREATIVITY • IMPACT
-                      </span>
-                      <span class="font-display italic text-sm text-[#6b1d2a]">
-                        — Sakshi
-                      </span>
-                    </div>
-
                   </div>
                 </div>
 
-                <div>
-                  <div class="flex flex-wrap items-center gap-3 mb-3">
-                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(1)" class="btn-live-launch">
+                <div class="pt-2">
+                  <div class="flex items-center justify-between gap-4 mb-4">
+                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(1)" class="btn-live-launch max-w-[200px]">
                       <span>Open Book →</span>
                     </button>
+                    <span class="font-display italic text-sm text-[#6b1d2a] shrink-0">
+                      — Sakshi
+                    </span>
                   </div>
 
                   <div class="magazine-folio-bottom">
@@ -562,38 +537,38 @@
                     <span class="font-bold text-[#6b1d2a]">INDEX</span>
                   </div>
 
-                  <div class="space-y-1.5">
-                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(1)" class="w-full text-left px-3 py-1.5 rounded-lg bg-[#efe6d6]/55 hover:bg-[#efe6d6] border border-[#6b1d2a]/15 flex items-center justify-between transition-all group">
-                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a]">01. Parikshit — <span class="font-sans font-normal text-ink-muted">AI coding assistant</span></span>
-                      <span class="text-[10px] font-mono text-[#6b1d2a]">Page 01 →</span>
+                  <div class="divide-y divide-[#6b1d2a]/12">
+                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(1)" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-[#efe6d6]/55 flex items-center justify-between gap-3 transition-all group">
+                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a] truncate">01. Parikshit <span class="font-sans font-normal text-ink-muted">— AI coding assistant</span></span>
+                      <span class="text-[10px] font-mono text-[#6b1d2a] shrink-0 transition-transform group-hover:translate-x-0.5">p. 01 →</span>
                     </button>
-                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(1)" class="w-full text-left px-3 py-1.5 rounded-lg bg-[#efe6d6]/55 hover:bg-[#efe6d6] border border-[#6b1d2a]/15 flex items-center justify-between transition-all group">
-                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a]">02. PrithviNet — <span class="font-sans font-normal text-ink-muted">Green social app</span></span>
-                      <span class="text-[10px] font-mono text-[#6b1d2a]">Page 02 →</span>
+                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(1)" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-[#efe6d6]/55 flex items-center justify-between gap-3 transition-all group">
+                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a] truncate">02. PrithviNet <span class="font-sans font-normal text-ink-muted">— Green social app</span></span>
+                      <span class="text-[10px] font-mono text-[#6b1d2a] shrink-0 transition-transform group-hover:translate-x-0.5">p. 02 →</span>
                     </button>
-                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(2)" class="w-full text-left px-3 py-1.5 rounded-lg bg-[#efe6d6]/55 hover:bg-[#efe6d6] border border-[#6b1d2a]/15 flex items-center justify-between transition-all group">
-                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a]">03. CrewForge AI — <span class="font-sans font-normal text-ink-muted">AI team matching</span></span>
-                      <span class="text-[10px] font-mono text-[#6b1d2a]">Page 03 →</span>
+                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(2)" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-[#efe6d6]/55 flex items-center justify-between gap-3 transition-all group">
+                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a] truncate">03. CrewForge AI <span class="font-sans font-normal text-ink-muted">— AI team matching</span></span>
+                      <span class="text-[10px] font-mono text-[#6b1d2a] shrink-0 transition-transform group-hover:translate-x-0.5">p. 03 →</span>
                     </button>
-                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(2)" class="w-full text-left px-3 py-1.5 rounded-lg bg-[#efe6d6]/55 hover:bg-[#efe6d6] border border-[#6b1d2a]/15 flex items-center justify-between transition-all group">
-                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a]">04. NETRA-X — <span class="font-sans font-normal text-ink-muted">Threat intelligence</span></span>
-                      <span class="text-[10px] font-mono text-[#6b1d2a]">Page 04 →</span>
+                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(2)" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-[#efe6d6]/55 flex items-center justify-between gap-3 transition-all group">
+                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a] truncate">04. NETRA-X <span class="font-sans font-normal text-ink-muted">— Threat intelligence</span></span>
+                      <span class="text-[10px] font-mono text-[#6b1d2a] shrink-0 transition-transform group-hover:translate-x-0.5">p. 04 →</span>
                     </button>
-                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(3)" class="w-full text-left px-3 py-1.5 rounded-lg bg-[#efe6d6]/55 hover:bg-[#efe6d6] border border-[#6b1d2a]/15 flex items-center justify-between transition-all group">
-                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a]">05. NETRA-VOTE — <span class="font-sans font-normal text-ink-muted">Secure digital voting</span></span>
-                      <span class="text-[10px] font-mono text-[#6b1d2a]">Page 05 →</span>
+                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(3)" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-[#efe6d6]/55 flex items-center justify-between gap-3 transition-all group">
+                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a] truncate">05. NETRA-VOTE <span class="font-sans font-normal text-ink-muted">— Secure digital voting</span></span>
+                      <span class="text-[10px] font-mono text-[#6b1d2a] shrink-0 transition-transform group-hover:translate-x-0.5">p. 05 →</span>
                     </button>
-                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(3)" class="w-full text-left px-3 py-1.5 rounded-lg bg-[#efe6d6]/55 hover:bg-[#efe6d6] border border-[#6b1d2a]/15 flex items-center justify-between transition-all group">
-                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a]">06. PRAKRUshTI — <span class="font-sans font-normal text-ink-muted">AI climate health</span></span>
-                      <span class="text-[10px] font-mono text-[#6b1d2a]">Page 06 →</span>
+                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(3)" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-[#efe6d6]/55 flex items-center justify-between gap-3 transition-all group">
+                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a] truncate">06. PRAKRUshTI <span class="font-sans font-normal text-ink-muted">— AI climate health</span></span>
+                      <span class="text-[10px] font-mono text-[#6b1d2a] shrink-0 transition-transform group-hover:translate-x-0.5">p. 06 →</span>
                     </button>
-                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(4)" class="w-full text-left px-3 py-1.5 rounded-lg bg-[#efe6d6]/55 hover:bg-[#efe6d6] border border-[#6b1d2a]/15 flex items-center justify-between transition-all group">
-                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a]">07. Vasundhara AI — <span class="font-sans font-normal text-ink-muted">City cleanup GIS</span></span>
-                      <span class="text-[10px] font-mono text-[#6b1d2a]">Page 07 →</span>
+                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(4)" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-[#efe6d6]/55 flex items-center justify-between gap-3 transition-all group">
+                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a] truncate">07. Vasundhara AI <span class="font-sans font-normal text-ink-muted">— City cleanup GIS</span></span>
+                      <span class="text-[10px] font-mono text-[#6b1d2a] shrink-0 transition-transform group-hover:translate-x-0.5">p. 07 →</span>
                     </button>
-                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(4)" class="w-full text-left px-3 py-1.5 rounded-lg bg-[#efe6d6]/55 hover:bg-[#efe6d6] border border-[#6b1d2a]/15 flex items-center justify-between transition-all group">
-                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a]">08. Clash of Bytes — <span class="font-sans font-normal text-ink-muted">2D arcade game</span></span>
-                      <span class="text-[10px] font-mono text-[#6b1d2a]">Page 08 →</span>
+                    <button type="button" onclick="window.flipMagazineToPage && window.flipMagazineToPage(4)" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-[#efe6d6]/55 flex items-center justify-between gap-3 transition-all group">
+                      <span class="text-xs font-mono font-bold text-[#2a1215] group-hover:text-[#6b1d2a] truncate">08. Clash of Bytes <span class="font-sans font-normal text-ink-muted">— 2D arcade game</span></span>
+                      <span class="text-[10px] font-mono text-[#6b1d2a] shrink-0 transition-transform group-hover:translate-x-0.5">p. 08 →</span>
                     </button>
                   </div>
                 </div>

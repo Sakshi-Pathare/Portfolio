@@ -1351,7 +1351,37 @@
   }
 
   // ==========================================
-  // 13. INITIALIZATION
+  // 13. SCROLL REVEAL ANIMATIONS (FRAMER-INSPIRED)
+  // ==========================================
+  function initScrollRevealAnimations() {
+    const targets = document.querySelectorAll(
+      'section:not(#hero) > div, .editorial-card, .exp-card'
+    );
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    targets.forEach((el, idx) => {
+      el.classList.add('motion-reveal');
+      el.style.transitionDelay = `${(idx % 3) * 60}ms`;
+    });
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  // ==========================================
+  // 14. INITIALIZATION
   // ==========================================
   document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
@@ -1365,6 +1395,7 @@
     initEducationRoadmap();
     initHeroTypewriter();
     initExperienceTabs();
+    initScrollRevealAnimations();
 
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
       window.lucide.createIcons();

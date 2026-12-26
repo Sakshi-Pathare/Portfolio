@@ -1267,11 +1267,36 @@
       });
     });
 
-    // Live Google Drive Certificate Preview via #resultViewerModal
+    // Fast Certificate Preview via Cached Google Drive Thumbnails (Instant Load + Iframe Fallback)
     const modal = document.getElementById('resultViewerModal');
     const tagEl = document.getElementById('resultModalTag');
     const titleEl = document.getElementById('resultModalTitle');
     const bodyEl = document.getElementById('resultModalBody');
+
+    const getCertThumbUrl = (id) => `https://drive.google.com/thumbnail?id=${id}&sz=w1600`;
+    const certPreloadCache = new Map();
+
+    function preloadCertThumbnail(id) {
+      if (!id || certPreloadCache.has(id)) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = getCertThumbUrl(id);
+      certPreloadCache.set(id, img);
+    }
+
+    // Preload all certificate thumbnails quietly after page load + on hover
+    const certChips = Array.from(document.querySelectorAll('[data-cert-id]'));
+    const warmCertCache = () => {
+      certChips.forEach((chip, idx) => {
+        const id = chip.getAttribute('data-cert-id');
+        setTimeout(() => preloadCertThumbnail(id), idx * 45);
+      });
+    };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(warmCertCache, { timeout: 1500 });
+    } else {
+      setTimeout(warmCertCache, 600);
+    }
 
     document.querySelectorAll('[data-local-cert]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1298,25 +1323,54 @@
       });
     });
 
-    document.querySelectorAll('[data-cert-id]').forEach(chip => {
+    certChips.forEach(chip => {
+      const id = chip.getAttribute('data-cert-id');
+      chip.addEventListener('mouseenter', () => preloadCertThumbnail(id), { once: true });
+      chip.addEventListener('focus', () => preloadCertThumbnail(id), { once: true });
+
       chip.addEventListener('click', () => {
-        const id = chip.getAttribute('data-cert-id');
         const title = chip.getAttribute('data-cert-title') || 'Certificate';
         const cat = chip.getAttribute('data-cert-cat') || 'CERTIFICATE';
         if (!modal || !bodyEl) return;
 
         if (tagEl) tagEl.textContent = cat.toUpperCase();
         if (titleEl) titleEl.textContent = title;
+
+        const thumbUrl = getCertThumbUrl(id);
+        const cached = certPreloadCache.get(id);
+        const isReady = cached && cached.complete && cached.naturalWidth > 0;
+
         bodyEl.innerHTML = `
           <div class="w-full space-y-3">
-            <iframe src="https://drive.google.com/file/d/${id}/preview" title="${title}" class="w-full h-[58vh] rounded-lg border border-[#6b1d2a]/20 bg-white" allow="autoplay"></iframe>
+            <div id="certPreviewStage" class="relative w-full min-h-[240px] max-h-[62vh] flex items-center justify-center rounded-lg border border-[#6b1d2a]/20 bg-[#0d1224]/5 overflow-hidden">
+              ${isReady ? '' : '<div id="certLoadingBadge" class="absolute inset-0 flex items-center justify-center text-xs font-mono text-ink-subtle">Loading certificate...</div>'}
+              <img id="certPreviewImg" src="${thumbUrl}" alt="${title}" class="w-full max-h-[60vh] object-contain mx-auto rounded-lg transition-opacity duration-200 ${isReady ? 'opacity-100' : 'opacity-0'}" />
+            </div>
             <div class="flex items-center justify-end">
               <a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-bold text-[#6b1d2a] hover:underline">
-                Open in Google Drive ↗
+                Open Original in Google Drive ↗
               </a>
             </div>
           </div>
         `;
+
+        const imgEl = document.getElementById('certPreviewImg');
+        const loadingEl = document.getElementById('certLoadingBadge');
+        const stageEl = document.getElementById('certPreviewStage');
+
+        if (imgEl && !isReady) {
+          imgEl.addEventListener('load', () => {
+            imgEl.classList.remove('opacity-0');
+            imgEl.classList.add('opacity-100');
+            if (loadingEl) loadingEl.remove();
+          }, { once: true });
+
+          imgEl.addEventListener('error', () => {
+            if (!stageEl) return;
+            stageEl.innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" title="${title}" class="w-full h-[58vh] rounded-lg border-0 bg-white" allow="autoplay"></iframe>`;
+          }, { once: true });
+        }
+
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';

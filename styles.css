@@ -2433,3 +2433,128 @@ html.dark .moving-border-box::after {
     --border-angle: 360deg;
   }
 }
+
+/* ==========================================================================
+   ORGANIZED CERTIFICATE LIST ROWS (LIGHT + DARK MODE)
+   ========================================================================== */
+.cert-row-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background-color: rgba(239, 230, 214, 0.52);
+  border: 1px solid rgba(107, 29, 42, 0.14);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.cert-filter-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background-color: rgba(239, 230, 214, 0.65);
+  color: #2a1215;
+  border: 1px solid rgba(107, 29, 42, 0.16);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.cert-filter-btn:hover {
+  border-color: #6b1d2a;
+  color: #6b1d2a;
+}
+
+.cert-filter-btn.active {
+  background-color: #6b1d2a;
+  color: #efe6d6;
+  border-color: #6b1d2a;
+}
+
+html.dark .cert-filter-btn {
+  background-color: #000000;
+  color: #d4d8f0;
+  border-color: #1a1443;
+}
+
+html.dark .cert-filter-btn:hover {
+  border-color: #372c8a;
+  color: #ffffff;
+}
+
+html.dark .cert-filter-btn.active {
+  background-color: #1a1443;
+  color: #ffffff;
+  border-color: #2e2475;
+}
+
+.cert-row-item:hover {
+  background-color: rgba(107, 29, 42, 0.08);
+  border-color: rgba(107, 29, 42, 0.38);
+  transform: translateX(3px);
+}
+
+.cert-row-highlight {
+  background-color: rgba(107, 29, 42, 0.09);
+  border-color: rgba(107, 29, 42, 0.32);
+}
+
+.cert-row-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: #2a1215;
+  line-height: 1.3;
+}
+
+.cert-row-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-ink-subtle);
+  margin-top: 2px;
+}
+
+.cert-row-action {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b1d2a;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.cert-row-item:hover .cert-row-action {
+  transform: translateX(2px);
+}
+
+html.dark .cert-row-item {
+  background-color: #000000;
+  border-color: #1a1443;
+}
+
+html.dark .cert-row-item:hover {
+  background-color: #1a1443;
+  border-color: #372c8a;
+}
+
+html.dark .cert-row-highlight {
+  background-color: rgba(26, 20, 67, 0.55);
+  border-color: #2e2475;
+}
+
+html.dark .cert-row-title {
+  color: #f8fafc;
+}
+
+html.dark .cert-row-sub {
+  color: #949bc4;
+}
+
+html.dark .cert-row-action {
+  color: #a5b4fc;
+}

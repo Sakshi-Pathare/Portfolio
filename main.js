@@ -1267,6 +1267,22 @@
       });
     });
 
+    // Category Filter Tabs inside Certificates Vault
+    const filterBtns = document.querySelectorAll('[data-cert-filter]');
+    const vaultItems = document.querySelectorAll('[data-cert-group]');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-cert-filter');
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        vaultItems.forEach(item => {
+          const group = item.getAttribute('data-cert-group');
+          const show = filter === 'all' || group === filter;
+          item.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
     // Fast Certificate Preview via Cached Google Drive Thumbnails (Instant Load + Iframe Fallback)
     const modal = document.getElementById('resultViewerModal');
     const tagEl = document.getElementById('resultModalTag');

@@ -1397,11 +1397,11 @@
 
       </div>
 
-      <!-- Panel 2: Certificates & Achievements (Segregated Interactive Vault) -->
-      <div id="expTabCertificates" class="exp-tab-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Panel 2: Certificates & Achievements (Compact Filterable Vault) -->
+      <div id="expTabCertificates" class="exp-tab-panel hidden space-y-5">
         
         <!-- Featured Spotlight Banner: Best Student (HSC) & S4DS Membership -->
-        <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="moving-border-box p-4 rounded-2xl bg-gradient-to-r from-[#fcf8f1] to-[#efe6d6]/80 border-2 border-[#cfa261]/60 shadow-sm flex items-center justify-between gap-4">
             <div class="min-w-0">
               <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#6b1d2a] block">
@@ -1437,110 +1437,211 @@
           </div>
         </div>
 
-        <!-- Card 1: Technical, Cisco Internship & AI Certifications -->
-        <div class="gallery-card flex flex-col justify-between">
-          <div>
-            <div class="gallery-plaque">
-              <span class="accession-tag">01 // TECH &amp; AI</span>
-              <span class="text-xs font-mono text-ink-subtle">15 CERTS</span>
+        <!-- Compact Filterable Certificates Vault -->
+        <div class="gallery-card">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[#6b1d2a]/15">
+            <div class="flex flex-wrap items-center gap-1.5" id="certFilterBar" role="tablist" aria-label="Filter certificates by category">
+              <button type="button" class="cert-filter-btn active" data-cert-filter="all">All (26)</button>
+              <button type="button" class="cert-filter-btn" data-cert-filter="cisco">Programming &amp; Cisco (8)</button>
+              <button type="button" class="cert-filter-btn" data-cert-filter="ai">AI &amp; Industry (7)</button>
+              <button type="button" class="cert-filter-btn" data-cert-filter="contests">Contests &amp; R&amp;D (8)</button>
+              <button type="button" class="cert-filter-btn" data-cert-filter="merit">Academic Merit (3)</button>
             </div>
-
-            <div class="mb-3">
-              <h3 class="font-display font-bold text-xl text-[#2a1215] leading-tight">
-                Industry, Cisco AICTE &amp; AI Certs
-              </h3>
-              <p class="text-xs text-ink-muted mt-1">
-                Cisco Virtual Internship 2026 (AICTE), IBM, Anthropic &amp; ExcelR. Click to preview.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap gap-1.5 mt-3">
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#6b1d2a]/10 hover:bg-[#6b1d2a] text-[#6b1d2a] hover:text-[#efe6d6] border border-[#6b1d2a]/30 text-[11px] font-mono font-bold transition-all" data-local-cert="assets/cisco-aicte-internship-2026.pdf" data-cert-title="Cisco AICTE Virtual Internship Program 2026 (AI)" data-cert-cat="AICTE • Cisco Virtual Internship 2026">AICTE Cisco Internship ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1ERB-w1N-jzxFX1Z88JKshnYGfWFVl-JY" data-cert-title="Cisco Virtual Internship 2026 — Course 1" data-cert-cat="Cisco Virtual Internship 2026">Cisco Course 1 ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1OIYUd-Zkgp_k5Ml-Q_Zd3fE9n1d6MrYN" data-cert-title="Cisco Virtual Internship 2026 — Course 2" data-cert-cat="Cisco Virtual Internship 2026">Cisco Course 2 ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1Gtyr2nakkWoOoxrGUBS0noOW-wJvhb9k" data-cert-title="Cisco Virtual Internship 2026 — Course 3" data-cert-cat="Cisco Virtual Internship 2026">Cisco Course 3 ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1ueB2y75ZzE9oA5pKi8XvHBA9a4ULNJoe" data-cert-title="Cisco Python Essentials 1" data-cert-cat="Industry & AI Certification">Python Essentials 1 ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1un8fpA4HfgnM8q44ozJrFQxOeKJsvcda" data-cert-title="Cisco Python Essentials 2" data-cert-cat="Industry & AI Certification">Python Essentials 2 ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="18h_I-xmYHoMCUT9iPpq7hH-kCl_qBBA0" data-cert-title="Cisco JavaScript Essentials 1" data-cert-cat="Industry & AI Certification">JS Essentials 1 ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="10lz78rURNrKF9tBhNGfY56r_tQTZXsso" data-cert-title="Cisco JavaScript Essentials 2" data-cert-cat="Industry & AI Certification">JS Essentials 2 ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1WwBbtnMMMQeB5NdoGV-50tjlfhgyG_Km" data-cert-title="Anthropic AI Fluency" data-cert-cat="AI Certification">AI Fluency ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1KVNgYJPcflv-x-8eSGXlaEFJzAL-lpKD" data-cert-title="Anthropic Claude 101" data-cert-cat="AI Certification">Claude 101 ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1gNkPUWPSYTC4jNtOe1FlZ9JLcSEC-fKW" data-cert-title="IBM SkillsBuild Completion" data-cert-cat="Industry Certification">IBM SkillsBuild ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1dYhMUBYNbv90Bbh9KjgBxfxMBqGB5yfO" data-cert-title="IBM Design Thinking I" data-cert-cat="Industry Certification">IBM Design I ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1L8MpzVCJlVlZdn2hlY2O_LtvX1IQxV3W" data-cert-title="IBM Design Thinking II" data-cert-cat="Industry Certification">IBM Design II ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1Zycdti6iXPQK7F-SMRlOFRkCLXlBlV-R" data-cert-title="ExcelR Certification" data-cert-cat="Technical Certification">ExcelR ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1bQ0rAZtltFyjpwd7v4d2hcFYd2WIGUV3" data-cert-title="EDS Data Visualization Certificate" data-cert-cat="Technical Certification">EDS Data Viz ↗</button>
-            </div>
+            <a href="https://drive.google.com/drive/folders/1ZCDWON7puNoRidngCaOdXWPFrgIPK60P" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-[#6b1d2a] font-bold hover:underline shrink-0">
+              Full Drive Folder ↗
+            </a>
           </div>
 
-          <div class="pt-3 border-t border-[#6b1d2a]/15 mt-4 flex items-center justify-between text-[10px] font-mono text-ink-subtle">
-            <span>AICTE • CISCO • IBM • ANTHROPIC</span>
-            <span class="text-[#6b1d2a] font-bold">CLICK TO VIEW</span>
-          </div>
-        </div>
+          <div id="certVaultGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Programming & Cisco (8) -->
+            <button type="button" class="cert-row-item cert-row-highlight group" data-cert-group="cisco" data-local-cert="assets/cisco-aicte-internship-2026.pdf" data-cert-title="Cisco AICTE Virtual Internship Program 2026 (AI)" data-cert-cat="AICTE • Cisco Virtual Internship 2026">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Cisco AICTE Internship (AI)</div>
+                <div class="cert-row-sub truncate">Cisco • AICTE (2026)</div>
+              </div>
+              <span class="cert-row-action">PDF ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="cisco" data-cert-id="1ERB-w1N-jzxFX1Z88JKshnYGfWFVl-JY" data-cert-title="Cisco Virtual Internship 2026 — Course 1" data-cert-cat="Cisco Virtual Internship 2026">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Cisco Internship — Course 1</div>
+                <div class="cert-row-sub truncate">Cisco Networking Academy</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="cisco" data-cert-id="1OIYUd-Zkgp_k5Ml-Q_Zd3fE9n1d6MrYN" data-cert-title="Cisco Virtual Internship 2026 — Course 2" data-cert-cat="Cisco Virtual Internship 2026">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Cisco Internship — Course 2</div>
+                <div class="cert-row-sub truncate">Cisco Networking Academy</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="cisco" data-cert-id="1Gtyr2nakkWoOoxrGUBS0noOW-wJvhb9k" data-cert-title="Cisco Virtual Internship 2026 — Course 3" data-cert-cat="Cisco Virtual Internship 2026">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Cisco Internship — Course 3</div>
+                <div class="cert-row-sub truncate">Cisco Networking Academy</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="cisco" data-cert-id="1ueB2y75ZzE9oA5pKi8XvHBA9a4ULNJoe" data-cert-title="Cisco Python Essentials 1" data-cert-cat="Programming Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Python Essentials 1</div>
+                <div class="cert-row-sub truncate">Cisco • Python Institute</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="cisco" data-cert-id="1un8fpA4HfgnM8q44ozJrFQxOeKJsvcda" data-cert-title="Cisco Python Essentials 2" data-cert-cat="Programming Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Python Essentials 2</div>
+                <div class="cert-row-sub truncate">Cisco • Python Institute</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="cisco" data-cert-id="18h_I-xmYHoMCUT9iPpq7hH-kCl_qBBA0" data-cert-title="Cisco JavaScript Essentials 1" data-cert-cat="Programming Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">JavaScript Essentials 1</div>
+                <div class="cert-row-sub truncate">Cisco Networking Academy</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="cisco" data-cert-id="10lz78rURNrKF9tBhNGfY56r_tQTZXsso" data-cert-title="Cisco JavaScript Essentials 2" data-cert-cat="Programming Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">JavaScript Essentials 2</div>
+                <div class="cert-row-sub truncate">Cisco Networking Academy</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
 
-        <!-- Card 2: Hackathons, Coding Contests & Research -->
-        <div class="gallery-card flex flex-col justify-between">
-          <div>
-            <div class="gallery-plaque">
-              <span class="accession-tag">02 // CONTESTS &amp; R&amp;D</span>
-              <span class="text-xs font-mono text-ink-subtle">8 CERTS</span>
-            </div>
+            <!-- AI & Industry (7) -->
+            <button type="button" class="cert-row-item group" data-cert-group="ai" data-cert-id="1WwBbtnMMMQeB5NdoGV-50tjlfhgyG_Km" data-cert-title="Anthropic AI Fluency" data-cert-cat="AI Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">AI Fluency Foundations</div>
+                <div class="cert-row-sub truncate">Anthropic</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="ai" data-cert-id="1KVNgYJPcflv-x-8eSGXlaEFJzAL-lpKD" data-cert-title="Anthropic Claude 101" data-cert-cat="AI Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Claude 101</div>
+                <div class="cert-row-sub truncate">Anthropic</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="ai" data-cert-id="1gNkPUWPSYTC4jNtOe1FlZ9JLcSEC-fKW" data-cert-title="IBM SkillsBuild Completion" data-cert-cat="Industry Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">IBM SkillsBuild Completion</div>
+                <div class="cert-row-sub truncate">IBM SkillsBuild</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="ai" data-cert-id="1dYhMUBYNbv90Bbh9KjgBxfxMBqGB5yfO" data-cert-title="IBM Design Thinking I" data-cert-cat="Industry Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Enterprise Design Thinking I</div>
+                <div class="cert-row-sub truncate">IBM</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="ai" data-cert-id="1L8MpzVCJlVlZdn2hlY2O_LtvX1IQxV3W" data-cert-title="IBM Design Thinking II" data-cert-cat="Industry Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Enterprise Design Thinking II</div>
+                <div class="cert-row-sub truncate">IBM</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="ai" data-cert-id="1Zycdti6iXPQK7F-SMRlOFRkCLXlBlV-R" data-cert-title="ExcelR Certification" data-cert-cat="Technical Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">ExcelR Technical Cert</div>
+                <div class="cert-row-sub truncate">ExcelR</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="ai" data-cert-id="1bQ0rAZtltFyjpwd7v4d2hcFYd2WIGUV3" data-cert-title="EDS Data Visualization Certificate" data-cert-cat="Technical Certification">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">EDS Data Visualization</div>
+                <div class="cert-row-sub truncate">Technical Certification</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
 
-            <div class="mb-3">
-              <h3 class="font-display font-bold text-xl text-[#2a1215] leading-tight">
-                Hackathons, Contests &amp; Research
-              </h3>
-              <p class="text-xs text-ink-muted mt-1">
-                Coding competitions, AI prompt challenges, datathons &amp; research papers.
-              </p>
-            </div>
+            <!-- Contests & R&D (8) -->
+            <button type="button" class="cert-row-item group" data-cert-group="contests" data-cert-id="1Zav8yy4DlDM0jUyN53QqCE01IdoKYnyl" data-cert-title="Datathon Certificate" data-cert-cat="Competition">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Datathon Competition</div>
+                <div class="cert-row-sub truncate">Data Science Contest</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="contests" data-cert-id="1ub2Yaey6fayI_tFGTi5XEe53Sb_rhTuV" data-cert-title="CodeWars Competition" data-cert-cat="Coding Contest">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">CodeWars Competition</div>
+                <div class="cert-row-sub truncate">Competitive Programming</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="contests" data-cert-id="1XxwwPRVwOGXgMieg2Fy5koDxwLQh82sq" data-cert-title="PromptWars Certificate" data-cert-cat="AI Competition">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">PromptWars AI Challenge</div>
+                <div class="cert-row-sub truncate">AI Prompt Engineering</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="contests" data-cert-id="1i-pZBqm-0uEyU94zkzHrgdBXefbNB-t9" data-cert-title="VIT CodeApex" data-cert-cat="Coding Contest">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">VIT CodeApex</div>
+                <div class="cert-row-sub truncate">Coding Contest</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="contests" data-cert-id="1nDMPpLZ6dEfAxvz-Oi14hIYuzLFqiohZ" data-cert-title="Infinite Canvas" data-cert-cat="Hackathon / Event">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Infinite Canvas</div>
+                <div class="cert-row-sub truncate">Hackathon / Design Event</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="contests" data-cert-id="1-UnexPHFZomILEAflm1lrjnOdYpnAU_0" data-cert-title="SDP Research Certificate" data-cert-cat="Research">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">SDP Research Presentation</div>
+                <div class="cert-row-sub truncate">Research &amp; Development</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="contests" data-cert-id="12vOUefSR-eDGGHmSZptzECf6CXpzUkP2" data-cert-title="Framework Certificate" data-cert-cat="Technical Workshop">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Technical Framework</div>
+                <div class="cert-row-sub truncate">Hands-on Workshop</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="contests" data-cert-id="1R7gVAxc6Z2R7B9bKnjI_n2DdL2yGsxEv" data-cert-title="Non-Profit / Community Initiative" data-cert-cat="Achievement">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Community Initiative</div>
+                <div class="cert-row-sub truncate">Social Impact Recognition</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
 
-            <div class="flex flex-wrap gap-1.5 mt-3">
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1Zav8yy4DlDM0jUyN53QqCE01IdoKYnyl" data-cert-title="Datathon Certificate" data-cert-cat="Competition">Datathon ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1ub2Yaey6fayI_tFGTi5XEe53Sb_rhTuV" data-cert-title="CodeWars Competition" data-cert-cat="Coding Contest">CodeWars ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1XxwwPRVwOGXgMieg2Fy5koDxwLQh82sq" data-cert-title="PromptWars Certificate" data-cert-cat="AI Competition">PromptWars ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1i-pZBqm-0uEyU94zkzHrgdBXefbNB-t9" data-cert-title="VIT CodeApex" data-cert-cat="Coding Contest">VIT CodeApex ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1nDMPpLZ6dEfAxvz-Oi14hIYuzLFqiohZ" data-cert-title="Infinite Canvas" data-cert-cat="Hackathon / Event">Infinite Canvas ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1-UnexPHFZomILEAflm1lrjnOdYpnAU_0" data-cert-title="SDP Research Certificate" data-cert-cat="Research">SDP Research ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="12vOUefSR-eDGGHmSZptzECf6CXpzUkP2" data-cert-title="Framework Certificate" data-cert-cat="Technical Workshop">Framework ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1R7gVAxc6Z2R7B9bKnjI_n2DdL2yGsxEv" data-cert-title="Non-Profit / Community Initiative" data-cert-cat="Achievement">Community Cert ↗</button>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-[#6b1d2a]/15 mt-4 flex items-center justify-between text-[10px] font-mono text-ink-subtle">
-            <span>CODING • AI • RESEARCH</span>
-            <span class="text-[#6b1d2a] font-bold">CLICK TO VIEW</span>
-          </div>
-        </div>
-
-        <!-- Card 3: Academic & Merit Honors -->
-        <div class="gallery-card flex flex-col justify-between">
-          <div>
-            <div class="gallery-plaque">
-              <span class="accession-tag">03 // ACADEMIC MERIT</span>
-              <span class="text-xs font-mono text-ink-subtle">3 AWARDS</span>
-            </div>
-
-            <div class="mb-3">
-              <h3 class="font-display font-bold text-xl text-[#2a1215] leading-tight">
-                School &amp; Inter-School Ranks
-              </h3>
-              <p class="text-xs text-ink-muted mt-1">
-                Top-rank academic certificates from 11th, 12th &amp; inter-school events.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap gap-1.5 mt-3">
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="16wOQASqkJZfWSMgAkCWW1A9eGjPYoYR5" data-cert-title="First Rank — 11th Grade" data-cert-cat="Academic Honor">1st Rank (11th) ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1Yvc3E5oUH5GiRKGHtR9Rz6Y_LWh5qvFB" data-cert-title="First Rank — 12th Grade" data-cert-cat="Academic Honor">1st Rank (12th) ↗</button>
-              <button type="button" class="cert-chip px-2.5 py-1.5 rounded-lg bg-[#efe6d6]/70 hover:bg-[#6b1d2a] text-[#2a1215] hover:text-[#efe6d6] border border-[#6b1d2a]/15 text-[11px] font-mono font-semibold transition-all" data-cert-id="1oqrPPlS3F3THRlKs2x1RiK3HaG2T3ndb" data-cert-title="Inter-School Award" data-cert-cat="Academic Honor">Inter-School ↗</button>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-[#6b1d2a]/15 mt-4 flex items-center justify-between text-[10px] font-mono text-ink-subtle">
-            <a href="https://drive.google.com/drive/folders/1ZCDWON7puNoRidngCaOdXWPFrgIPK60P" target="_blank" rel="noopener noreferrer" class="hover:text-[#6b1d2a] underline">Full Drive Folder ↗</a>
-            <span class="text-[#6b1d2a] font-bold">CLICK TO VIEW</span>
+            <!-- Academic Merit (3) -->
+            <button type="button" class="cert-row-item group" data-cert-group="merit" data-cert-id="16wOQASqkJZfWSMgAkCWW1A9eGjPYoYR5" data-cert-title="First Rank — 11th Grade" data-cert-cat="Academic Honor">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">First Rank — 11th Grade</div>
+                <div class="cert-row-sub truncate">St. Mira's College, Pune</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="merit" data-cert-id="1Yvc3E5oUH5GiRKGHtR9Rz6Y_LWh5qvFB" data-cert-title="First Rank — 12th Grade" data-cert-cat="Academic Honor">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">First Rank — 12th Grade</div>
+                <div class="cert-row-sub truncate">St. Mira's College, Pune</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
+            <button type="button" class="cert-row-item group" data-cert-group="merit" data-cert-id="1oqrPPlS3F3THRlKs2x1RiK3HaG2T3ndb" data-cert-title="Inter-School Award" data-cert-cat="Academic Honor">
+              <div class="min-w-0 text-left">
+                <div class="cert-row-title truncate">Inter-School Merit Award</div>
+                <div class="cert-row-sub truncate">Academic &amp; Co-Curricular</div>
+              </div>
+              <span class="cert-row-action">View ↗</span>
+            </button>
           </div>
         </div>
 
